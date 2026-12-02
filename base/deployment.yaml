@@ -180,8 +180,8 @@ spec:
             # per MEM_LIMIT_HEADROOM in homelab's bin/vpa-rightsize.py.
             # cpu 100m from a measured 65m peak; no CPU limit, per D-022.
             requests:
-              cpu: 224m
-              memory: 1251Mi
+              cpu: 25m
+              memory: 1216Mi
             limits:
               memory: 1632Mi
       volumes:
