@@ -91,8 +91,8 @@ spec:
             # D-012: right-sized from the Off-mode VPA's measured target
             # (invidious), confirmed live 2026-08-06.
             requests:
-              cpu: 25m
-              memory: 250Mi
+              cpu: 11m
+              memory: 156Mi
             limits:
               memory: 384Mi
       restartPolicy: Always
@@ -157,7 +157,7 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
           # D-012 (VPA epic homelab#455): requests right-sized from the
-          # Off-mode VPA's measured target. See notes in the PR body.
+          # Off-mode VPA's measured target.
           resources:
             # D-012: right-sized from the Off-mode VPA's measured target
             # (invidious-companion), confirmed live 2026-08-06. Real CPU
@@ -180,8 +180,8 @@ spec:
             # per MEM_LIMIT_HEADROOM in homelab's bin/vpa-rightsize.py.
             # cpu 100m from a measured 65m peak; no CPU limit, per D-022.
             requests:
-              cpu: 25m
-              memory: 1216Mi
+              cpu: 224m
+              memory: 1251Mi
             limits:
               memory: 1632Mi
       volumes:
