@@ -97,6 +97,15 @@ metadata:
     app.kubernetes.io/managed-by: argocd
 spec:
   instances: 1
+  # No PodDisruptionBudget (homelab#3126). With one instance, CNPG's budget for
+  # the primary allows 0 evictions, which blocked the unattended node reboot
+  # (homelab#2450). A drain now evicts the pod and CNPG starts it on another
+  # node: a short outage per reboot. That is enough here: 9.7 MB of disposable
+  # data, with a nightly backup and WAL archiving. It does not help when a
+  # node dies: a person must still free the pod.
+  # Remove this line if instances ever goes above 1: the budget then keeps the
+  # primary up until the standby has taken over. tests/test_postgres_drain.py.
+  enablePDB: false
   # homelab#2075: CORE side of the Deco backhaul. The only client,
   # invidious, runs on a CORE worker; the primary sat on k8s-node-hpm-01
   # (MAIN, alone across the Wi-Fi backhaul), so every query crossed it.
