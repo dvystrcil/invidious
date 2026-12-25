@@ -106,6 +106,12 @@ spec:
   # Remove this line if instances ever goes above 1: the budget then keeps the
   # primary up until the standby has taken over. tests/test_postgres_drain.py.
   enablePDB: false
+  # A restart skips Postgres's "smart" shutdown, which refuses new connections
+  # and waits for open sessions to end. Invidious keeps its session open, so at
+  # the old default of 180 every restart was a 3-minute outage; at 0 it is about
+  # 15 s (measured on kind, argocd-projects#497). The fast shutdown that follows
+  # still checkpoints first; open transactions are rolled back.
+  smartShutdownTimeout: 0
   # homelab#2075: CORE side of the Deco backhaul. The only client,
   # invidious, runs on a CORE worker; the primary sat on k8s-node-hpm-01
   # (MAIN, alone across the Wi-Fi backhaul), so every query crossed it.
