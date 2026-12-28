@@ -39,5 +39,20 @@ spec:
     apiVersion: apps/v1
     kind: Deployment
     name: invidious-companion
+  # homelab#2746 wave 3 of the InPlaceOrRecreate rollout
+  # (homelab architecture/vpa-in-place-resize.md). The VPA resizes this pod
+  # in place, inside the bounds below, with no PR and no restart.
   updatePolicy:
-    updateMode: "Off"
+    updateMode: InPlaceOrRecreate
+    # One replica: the updater's default --min-replicas=2 skips it silently.
+    minReplicas: 1
+  resourcePolicy:
+    containerPolicies:
+      - containerName: invidious-companion
+        # The memory limit stays as written: it protects the node.
+        controlledValues: RequestsOnly
+        # 7d peak 980Mi x 1.15 (2026-12-28, max over every pod): never below what it used.
+        minAllowed: {memory: 1127Mi}
+        # The edge of the automation's authority. Held here 2 days =
+        # VpaRecommendationCapped: raise it here, or find the leak.
+        maxAllowed: {cpu: 500m, memory: 1224Mi}
